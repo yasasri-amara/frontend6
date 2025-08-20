@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        #result {
+            margin-top: 10px;
+            font-weight: bold;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <h2>Simple Calculator</h2>
+    <input type="text" id="klu" placeholder="Enter expression">
+    <button onclick="calculate()">=</button>
+    <button onclick="clearDisplay()">Clear</button>
+
+    <div id="result"></div>
+
+    <script>
+        function calculate() {
+            const expr = document.getElementById('klu').value;
+            const resultDiv = document.getElementById('result');
+
+            // Only allow numbers, operators, parentheses, and spaces
+            if (/^[0-9+\-*/().% ]+$/.test(expr)) {
+                try {
+                    const result = Function(`return ${expr}`)(); // safer than eval
+                    resultDiv.innerHTML = `<span style="color:black;">Result:</span> <span style="color:blue;">${result}</span>`;
+                } catch {
+                    resultDiv.innerHTML = `<span style="color:black;">Result:</span> <span style="color:red;">Error</span>`;
+                }
+            } else {
+                resultDiv.innerHTML = `<span style="color:black;">Result:</span> <span style="color:red;">Invalid Input</span>`;
+            }
+        }
+
+        function clearDisplay() {
+            document.getElementById('klu').value = '';
+            document.getElementById('result').textContent = '';
+        }
+    </script>
+</body>
+</html>
